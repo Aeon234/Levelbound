@@ -241,7 +241,25 @@ function BarMixin:OnEnter()
 	end
 end
 
+---@return boolean over the cursor is over one of this bar's mouse-enabled markers
+function BarMixin:OverMarker()
+	for _, marker in pairs(self.markerShown or {}) do
+		if marker:IsVisible() and marker:IsMouseEnabled() and marker:IsMouseOver() then
+			return true
+		end
+	end
+
+	return false
+end
+
 function BarMixin:OnLeave()
+	-- A marker drawn above the bar takes the cursor; the marker's OnLeave ends the hover.
+	if self:OverMarker() then
+		LB.Tooltip:Hide(self)
+
+		return
+	end
+
 	if self.member then
 		self.hovered = false
 		LB.TextSlot:SetHovered(self, false)

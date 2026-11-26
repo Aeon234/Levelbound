@@ -339,6 +339,12 @@ end
 ---@param frame Frame
 local function OnLeave(frame)
 	LB.Tooltip:Hide(frame)
+
+	local bar = frame.bar
+
+	if bar and bar.hovered and not bar:IsMouseOver() and not bar:OverMarker() then
+		bar:OnLeave()
+	end
 end
 
 ---@param frame Frame
