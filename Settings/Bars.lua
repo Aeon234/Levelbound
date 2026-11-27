@@ -239,7 +239,7 @@ function Settings:DeclareAppearance(page)
 	local fill = page:Section("fill", L["Fill"])
 
 	self:Add(fill, "Dropdown", KEY, { id = "texture", label = L["Bar Texture"], path = "appearance.texture",
-		picker = "texture" })
+		picker = "texture", atlases = false })
 
 	local getBackground, setBackground = self:ColorAccess("appearance.background", true)
 
