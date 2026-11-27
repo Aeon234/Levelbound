@@ -1,5 +1,25 @@
 # Levelbound
 
+## Unreleased
+
+Blizzard's Edit Mode:
+
+- An Addon Movers panel now sits beside Blizzard's Edit Mode window. Check Levelbound there to show its movers on
+  top of Blizzard's Edit Mode, snapping to Blizzard's frames. Blizzard's Save and Revert Changes save or revert
+  them along with your layout, and the box stays checked the next time you open Edit Mode.
+- Edit on that panel, or opening Levelbound's edit mode while Blizzard's is open, closes Blizzard's Edit Mode
+  (asking first if it has unsaved changes) and opens Levelbound's. Leaving Levelbound's takes you back.
+- Closing Blizzard's Edit Mode with unsaved Levelbound changes asks whether to save them.
+- The settings window and a frame's Element Options open without closing the movers on Blizzard's Edit Mode.
+- All new text is translated into German, Spanish, French, Italian, Korean, Brazilian Portuguese, Russian and
+  Chinese.
+
+Fixes:
+
+- With Fade Until Hovered on, pointing at a party marker on the experience bar no longer fades the bar.
+- Resizing a frame in edit mode counts as an unsaved change, so leaving asks whether to keep it.
+- An undo that can't be applied says so instead of doing nothing.
+
 ## 1.6.0
 
 Bar text:
