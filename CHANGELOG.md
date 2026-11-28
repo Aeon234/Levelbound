@@ -1,6 +1,6 @@
 # Levelbound
 
-## Unreleased
+## 1.7.0
 
 Blizzard's Edit Mode:
 
