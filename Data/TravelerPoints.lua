@@ -72,8 +72,25 @@ LB.Source:New("travelers", {
 		return LB.can.encounterJournal and LB.L["Click to Open the Traveler's Log"] or nil
 	end,
 	Click = function()
-		if LB.can.encounterJournal then
-			ToggleEncounterJournal()
+		if not LB.can.encounterJournal then
+			return
+		end
+
+		local journal = EncounterJournal
+		local shown = journal and journal:IsShown()
+
+		if shown and journal.selectedTab == journal.MonthlyActivitiesTab:GetID() then
+			HideUIPanel(journal)
+
+			return
+		end
+
+		if not shown and not (ToggleEncounterJournal() and EncounterJournal:IsShown()) then
+			return
+		end
+
+		if MonthlyActivitiesFrame_OpenFrame then
+			MonthlyActivitiesFrame_OpenFrame()
 		end
 	end,
 })

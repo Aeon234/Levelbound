@@ -136,7 +136,7 @@ LB.Source:New("endeavor", {
 	end,
 	Click = function()
 		if LB.can.housingDashboard then
-			HousingFramesUtil.ToggleHousingDashboard()
+			LB:ToggleHousingTab("endeavorTabID")
 		end
 	end,
 })

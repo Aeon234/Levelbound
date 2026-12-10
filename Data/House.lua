@@ -20,6 +20,38 @@ local function Ask(guid)
 	C_Housing.GetCurrentHouseLevelFavor(guid)
 end
 
+---Opens the housing dashboard on a House Info tab, or closes it when that tab is already showing.
+---@param tabKey "houseUpgradeTabID"|"endeavorTabID"
+function LB:ToggleHousingTab(tabKey)
+	local frame = HousingDashboardFrame
+	local content = frame and frame.HouseInfoContent.ContentFrame
+
+	if frame and frame:IsShown() and frame.activeTab == frame.houseInfoTab and content.tabsInitialized
+		and content:GetTab() == content[tabKey] then
+		HideUIPanel(frame)
+
+		return
+	end
+
+	if not (frame and frame:IsShown()) then
+		HousingFramesUtil.ToggleHousingDashboard()
+		frame = HousingDashboardFrame
+	end
+
+	if not (frame and frame:IsShown()) then
+		return
+	end
+
+	content = frame.HouseInfoContent.ContentFrame
+	frame:SetTab(frame.houseInfoTab)
+
+	if not content.tabsInitialized then
+		content:Initialize()
+	end
+
+	content:SetTab(content[tabKey])
+end
+
 LB.Source:New("house", {
 	label = LB.L["Housing Exp"],
 	shortLabel = LB.L["House Exp"],
@@ -108,7 +140,7 @@ LB.Source:New("house", {
 	end,
 	Click = function()
 		if LB.can.housingDashboard then
-			HousingFramesUtil.ToggleHousingDashboard()
+			LB:ToggleHousingTab("houseUpgradeTabID")
 		end
 	end,
 })
