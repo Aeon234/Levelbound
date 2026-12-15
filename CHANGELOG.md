@@ -1,5 +1,13 @@
 # Levelbound
 
+## 1.7.1
+
+Fixes:
+
+- Clicking the Travel Points bar opens the Adventure Guide on the Traveler's Log, and clicking the Housing Exp or
+  Endeavor bar opens the housing dashboard on House Upgrade or Endeavors. If the window is already open on another
+  tab, the click switches to the right one instead of closing it.
+
 ## 1.7.0
 
 Blizzard's Edit Mode:
